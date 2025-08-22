@@ -1,0 +1,30 @@
+{% extends "master_page.html" %}
+{% load static %}
+
+{% block title %}
+<title> gestionar empleados </title>
+{% endblock %}
+
+{% block extra_styles %}
+<link rel="stylesheet" href="{% static 'personal/css/registrar.css' %}">
+{% endblock %}
+
+{% block content %}
+    <div class="cerrar-login">
+        <a href="{% url 'gestionar_personal' %}" title="Cancelar e ir atrás">✖</a>
+    </div>
+
+    <form method="post">
+        {% csrf_token %}
+        <label for="id">ID Personal:</label>
+        <input type="number" id="id" name="id" required>
+
+        <label for="nombre">Nombre:</label>
+        <input type="text" id="nombre" name="nombre" required>
+
+        <label for="apellido">Apellido:</label>
+        <input type="text" id="apellido" name="apellido" required>
+
+        <button type="submit">Registrar</button>
+    </form>
+{% endblock %}

@@ -1,0 +1,53 @@
+{% extends "master_page.html" %}
+{% load static %}
+
+{% block title %}
+<title> gestionar usuario </title>
+{% endblock %}
+
+{% block extra_styles %}
+<link rel="stylesheet" href="{% static 'statics/css/tablas.css' %}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+{% endblock %}
+
+{% block content %}
+
+    <div class="ingresar">
+        <a href="{% url 'registrar_usuario' %}" class="agregar-btn">+</a>
+        <span class="agregar-texto">Agregar</span>
+    </div>
+
+    <form method="post" action="{% url 'eliminar_usuario' %}">
+        {% csrf_token %}
+
+        <div class="boton">
+            <button type="submit" name="accion"  title="Eliminar">
+                <i class="fas fa-trash"></i>
+            </button>
+            <span>Eliminar</span>
+        </div>
+
+        <table>
+            <tr>
+                <th>id Personal</th>
+                <th>id tipo</th>
+                <th>usuario</th>
+                <th>Contraseña</th>
+            </tr>
+
+            {% for item in usuario %}
+            <tr>
+                <td class="primero">
+                    <input type="checkbox" name="ids" id="admin{{ item.id }}"
+                    value="{{ item.id }}">
+                </td>    
+                <td><label for="admin{{ item.id }}">{{ item.id_personal }}</label></td>
+                <td><label for="admin{{ item.id }}">{{ item.id_tipo }}</label></td>
+                <td><label for="admin{{ item.id }}">{{ item.usuario}}</label></td>
+                <td><label for="admin{{ item.id }}">{{ item.Contraseña}}</label></td>
+            </tr>
+            {% endfor %}
+        </table>
+    </form>
+
+{% endblock %}

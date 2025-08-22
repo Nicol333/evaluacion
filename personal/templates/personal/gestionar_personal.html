@@ -1,0 +1,56 @@
+{% extends "master_page.html" %}
+{% load static %}
+
+{% block title %}
+<title>Gestionar Empleados</title>
+{% endblock %}
+
+{% block extra_styles %}
+<link rel="stylesheet" href="{% static 'personal/css/gestionar_personal.css' %}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+{% endblock %}
+
+{% block content %}
+
+<div class="ingresar">
+    <a href="{% url 'registrar_personal' %}" class="agregar-btn">+</a>
+    <span class="agregar-texto">Agregar</span>
+</div>
+
+<form method="post" action="{% url 'eliminar_personal' %}">
+    {% csrf_token %}
+
+    <div class="boton">
+        <button type="submit" name="accion" title="Eliminar">
+            <i class="fas fa-trash"></i>
+        </button>
+        <span>Eliminar</span>
+    </div>
+
+    <table>
+        <tr>
+            <th class="primero"></th>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Apellido</th>
+        </tr>
+
+        {% for item in personal %}
+        <tr>
+            <td class="primero"> 
+                <input type="checkbox" name="ids" id="personal{{ item.id_personal }}" value="{{ item.id_personal }}">
+            </td>
+            <td><label for="personal{{ item.id_personal }}">{{ item.id_personal }}</label></td>
+            <td><label for="personal{{ item.id_personal }}">{{ item.nombre }}</label></td>
+            <td><label for="personal{{ item.id_personal }}">{{ item.apellido }}</label></td>
+            <td>
+                <a href="{% url 'actualizar_personal' item.id_personal %}" class="boton-actualizar">
+                    <i class="fas fa-pencil-alt"></i>
+                </a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</form>
+
+{% endblock %}

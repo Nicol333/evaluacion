@@ -1,0 +1,243 @@
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
+    color: #333;
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+/* Header */
+header {
+    background: linear-gradient(135deg, #dc143c 0%, #b91c3c 100%);
+    border: 3px solid #8b0000;
+    border-bottom: 2px solid #8b0000;
+    border-radius: 12px 12px 0 0;
+    padding: 20px 25px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    box-shadow: 0 4px 15px rgba(220, 20, 60, 0.3);
+    position: relative;
+}
+
+header::before {
+    content: '';
+    position: absolute;
+    top: -3px;
+    left: -3px;
+    right: -3px;
+    bottom: -2px;
+    background: linear-gradient(45deg, #ff6b6b, #dc143c, #8b0000, #dc143c);
+    border-radius: 12px 12px 0 0;
+    z-index: -1;
+    animation: headerGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes headerGlow {
+    0% { opacity: 0.8; }
+    100% { opacity: 1; }
+}
+
+header button {
+    background: linear-gradient(135deg, #ffffff 0%, #f0f0f0 100%);
+    border: 2px solid #8b0000;
+    border-radius: 8px;
+    padding: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+header button:hover {
+    background: linear-gradient(135deg, #ff6b6b 0%, #dc143c 100%);
+    border-color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(220, 20, 60, 0.4);
+}
+
+header button .logo {
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+    border-radius: 6px;
+}
+
+header h1 {
+    font-size: 20px;
+    font-weight: normal;
+    color: #ffffff;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+header h1 strong {
+    font-weight: bold;
+    color: #ffffff;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.4);
+}
+
+/* Menú lineal debajo del header */
+#menu {
+    display: flex;
+    justify-content: center; /* centra los items horizontalmente */
+    gap: 30px; /* espacio entre los enlaces */
+    background: linear-gradient(135deg, #d685cf 0%, #cf7789 100%);
+    padding: 10px 0;
+    border-top: 2px solid #d685cf;
+    border-bottom: 2px solid #d685cf;
+    border-radius: 0 0 12px 12px;
+    box-shadow: 0 4px 10px rgba(220, 20, 60, 0.2);
+}
+
+/* Lista de enlaces */
+#menu ul {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+/* Cada enlace */
+#menu ul li a {
+    text-decoration: none;
+    color: #fff;
+    font-weight: bold;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    padding: 5px 10px;
+    border-radius: 6px;
+}
+
+/* Efecto hover */
+#menu ul li a:hover {
+    background: linear-gradient(135deg, #ff6b6b 0%, #dc143c 100%);
+    box-shadow: 0 3px 8px rgba(220, 20, 60, 0.4);
+    transform: translateY(-2px);
+}
+
+
+/* Main content */
+.main {
+    background: linear-gradient(135deg, #ffffff 0%, #fafafa 100%);
+    border: 3px solid #8b0000;
+    border-top: none;
+    border-radius: 0 0 12px 12px;
+    min-height: calc(100vh - 240px);
+    padding: 50px;
+    box-shadow: 0 4px 20px rgba(220, 20, 60, 0.2);
+    position: relative;
+    animation: slideInContent 0.6s ease-out;
+}
+
+@keyframes slideInContent {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.main::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #ff6b6b, #dc143c, #8b0000, #dc143c, #ff6b6b);
+    background-size: 200% 100%;
+    animation: borderFlow 3s linear infinite;
+}
+
+@keyframes borderFlow {
+    0% { background-position: 0% 0%; }
+    100% { background-position: 200% 0%; }
+}
+
+/* Footer */
+footer {
+    background: linear-gradient(135deg, #dc143c 0%, #b91c3c 100%);
+    border: 3px solid #8b0000;
+    border-radius: 0 0 12px 12px;
+    border-top: 2px solid #8b0000;
+    padding: 15px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 -4px 15px rgba(220, 20, 60, 0.3);
+    margin-top: 20px;
+    position: relative;
+}
+
+footer::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -3px;
+    right: -3px;
+    bottom: -3px;
+    background: linear-gradient(45deg, #ff6b6b, #dc143c, #8b0000, #dc143c);
+    border-radius: 0 0 12px 12px;
+    z-index: -1;
+    animation: footerGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes footerGlow {
+    0% { opacity: 0.8; }
+    100% { opacity: 1; }
+}
+
+footer p {
+    font-size: 15px;
+    color: #ffffff;
+    font-weight: 500;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+}
+
+footer img {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+    border-radius: 50%;
+    border: 2px solid #ffffff;
+    padding: 2px;
+    background-color: #ffffff;
+    transition: all 0.3s ease;
+}
+
+footer img:hover {
+    transform: scale(1.1) rotate(5deg);
+    box-shadow: 0 4px 15px rgba(255, 255, 255, 0.4);
+}
+
+/* Contenedor principal para mejor organización */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Efectos adicionales para elementos interactivos */
+.interactive-element {
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.interactive-element:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(220, 20, 60, 0.3);
+}
+
+
+/* Animación de entrada para toda la página */
+body {
+    animation: fadeIn 0.8s ease-out;
+}

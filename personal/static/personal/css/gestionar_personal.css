@@ -1,0 +1,109 @@
+/* Estilos generales para la tabla */
+table {
+    justify-content: center;
+    text-align: center;
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    font-family: 'Arial', sans-serif;
+    background-color: #fff;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* Encabezados */
+table th {
+    background-color: #925388; /* morado */
+    color: #fff;
+    font-weight: 900;
+    text-align: left;
+    padding: 12px 60px;
+}
+
+/* Filas */
+table tr {
+    border-bottom: 1px solid #ddd;
+}
+
+table tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+table tr:hover {
+    background-color: #f1f1f1;
+}
+
+/* Celdas */
+table td {
+    padding: 12px 15px;
+}
+
+/* Checkbox */
+table input[type="checkbox"] {
+    transform: scale(1.2);
+    cursor: pointer;
+}
+
+/* Botón actualizar */
+.boton-actualizar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #5c144a; /* verde */
+    color: #fff;
+    padding: 5px 10px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.boton-actualizar i {
+    margin-right: 5px;
+}
+
+.boton-actualizar:hover {
+    background-color: #980122;
+}
+
+/* Botón eliminar */
+.boton button {
+    background-color: #d63031;
+    color: #fff;
+    border: none;
+    padding: 12px 11px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.boton button:hover {
+    background-color: #c0392b;
+}
+
+/* Botón agregar */
+.agregar-btn {
+    background-color: #6c5ce7;
+    color: #fff;
+    font-size: 20px;
+    width: 40px;
+    height: 40px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.agregar-btn:hover {
+    background-color: #ad5d89;
+}
+
+.agregar-texto {
+    margin-left: 10px;
+    font-weight: 500;
+    vertical-align: middle;
+}

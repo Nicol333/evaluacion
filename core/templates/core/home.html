@@ -1,0 +1,38 @@
+{% extends "master_page.html" %}
+{% load static %}
+
+{% block title %}
+<title> home garra </title>
+{% endblock %}
+
+{% block extra_styles %}
+<link rel="stylesheet" href="{% static 'core/css/master_page.css' %}">
+{% endblock %}
+
+{% block content %}
+    <section>
+        <h2><b>Contenido</b></h2>
+        <div>
+            <img src="https://via.placeholder.com/218x147" alt="Imagen de contenido">
+        </div>
+    </section>
+
+    <section>
+        <h3>Misión</h3>
+        <p>
+            Brindar atención integral y de calidad a las mascotas, 
+            ofreciendo servicios médicos veterinarios,
+            preventivos y especializados, con un equipo comprometido y 
+            apasionado por el bienestar animal. Nuestro objetivo es garantizar la salud, 
+            cuidado y felicidad de cada mascota
+        </p>
+    </section>
+
+    <section>
+        <h3>Visión</h3>
+        <p>
+            Aquí va el texto de la visión de la empresa.
+        </p>
+    </section>
+
+{% endblock %}
