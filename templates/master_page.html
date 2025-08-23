@@ -21,9 +21,9 @@
         <nav id="menu">
             <ul>
                 <li><a href="{% url 'home' %}">Inicio</a></li>
-                <li><a href="#">Cargos</a></li>
+                <li><a href="{% url 'usuario:gestionar_cargo' %}">Cargos</a></li>
                 <li><a href="{% url 'gestionar_personal' %}">Personas</a></li>
-                <li><a href="{% url 'gestionar_usuario' %}">Usuarios</a></li>
+                <li><a href="{% url 'usuario:gestionar_usuario' %}">Usuarios</a></li>
                 <li><a href="{% url 'cerrar' %}">Cerrar sesión</a></li>
             </ul>
         </nav>

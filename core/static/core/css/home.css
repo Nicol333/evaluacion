@@ -1,0 +1,42 @@
+/* Estilos generales del body */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f9f9f9; /* fondo claro y limpio */
+    color: #333; /* texto en gris oscuro para buena legibilidad */
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+}
+
+/* Centrado del contenido */
+section {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 20px;
+    background: #fff; /* caja blanca sobre fondo gris */
+    border-radius: 12px; /* bordes redondeados */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1); /* sombra suave */
+}
+
+/* Títulos */
+h2, h3 {
+    color: #4b2e83; /* un morado elegante */
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+/* Texto */
+p {
+    font-size: 16px;
+    text-align: justify;
+    margin-bottom: 20px;
+}
+
+/* Imagen de contenido */
+section img {
+    display: block;
+    margin: 0 auto 20px auto;
+    border-radius: 10px;
+    max-width: 100%;
+    height: auto;
+}

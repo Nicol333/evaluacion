@@ -1,6 +1,7 @@
 from django.shortcuts import render, redirect
 from .models import Usuario
 from .forms import UsuarioForm
+from .models import Tipo
 
 def gestionar_usuario(request):
     usuario_list = Usuario.objects.all()
@@ -28,8 +29,16 @@ def eliminar_usuario(request):
         Usuario.objects.filter(id__in=ids).delete()
     return redirect('gestionar_usuario')
 
-def actualizar_usuario (request):
+def actualizar_usuario(request):
     return render(request, 'usuario/actualizar_usuario.html')
+
+def gestionar_cargo(request):
+    tipos = Tipo.objects.all()
+    return render(request, 'usuario/gestionar_cargo.html', {"tipos": tipos})
+
+
+
+
 
 
 
