@@ -1,42 +1,77 @@
 /* Estilos generales del body */
 body {
-    font-family: Arial, Helvetica, sans-serif;
-    background-color: #f9f9f9; /* fondo claro y limpio */
-    color: #333; /* texto en gris oscuro para buena legibilidad */
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    background: linear-gradient(135deg, #f3f0ff, #f9f9f9); /* degradado suave */
+    color: #333;
     margin: 0;
     padding: 0;
     line-height: 1.6;
 }
 
-/* Centrado del contenido */
+/* Contenedor principal */
 section {
-    max-width: 900px;
-    margin: 40px auto;
-    padding: 20px;
-    background: #fff; /* caja blanca sobre fondo gris */
-    border-radius: 12px; /* bordes redondeados */
-    box-shadow: 0 4px 8px rgba(0,0,0,0.1); /* sombra suave */
+    max-width: 950px;
+    margin: 50px auto;
+    padding: 30px;
+    background: #fff;
+    border-radius: 16px; /* más redondeado */
+    box-shadow: 0 6px 15px rgba(0,0,0,0.12); /* sombra más elegante */
+    transition: transform 0.2s ease, box-shadow 0.2s ease; /* animación */
+}
+
+/* Efecto al pasar el mouse en la caja */
+section:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
 }
 
 /* Títulos */
 h2, h3 {
-    color: #4b2e83; /* un morado elegante */
-    margin-bottom: 15px;
+    color: #4b2e83; /* morado elegante */
+    margin-bottom: 20px;
     text-align: center;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* Subrayado decorativo para h2 */
+h2 {
+    position: relative;
+    display: inline-block;
+    padding-bottom: 5px;
+}
+
+h2::after {
+    content: "";
+    position: absolute;
+    width: 50%;
+    height: 3px;
+    background: #c5a3ff; /* línea decorativa morada */
+    bottom: 0;
+    left: 25%;
+    border-radius: 2px;
 }
 
 /* Texto */
 p {
-    font-size: 16px;
+    font-size: 17px;
     text-align: justify;
     margin-bottom: 20px;
+    line-height: 1.7;
 }
 
-/* Imagen de contenido */
+/* Imagen dentro del contenido */
 section img {
     display: block;
-    margin: 0 auto 20px auto;
-    border-radius: 10px;
+    margin: 20px auto;
+    border-radius: 12px;
     max-width: 100%;
     height: auto;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    transition: transform 0.3s ease;
+}
+
+/* Efecto zoom en imagen */
+section img:hover {
+    transform: scale(1.03);
 }

@@ -2,26 +2,32 @@
 {% load static %}
 
 {% block title %}
-<title> gestionar usuario </title>
+<title> gestionar usuarios </title>
 {% endblock %}
 
 {% block extra_styles %}
-<link rel="stylesheet" href="{% static 'statics/css/tablas.css' %}">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="{% static 'usuario/css/gestionar.css' %}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 {% endblock %}
 
 {% block content %}
 
+    <form class="buscador" method="GET" action="{{ request.path }}">
+        <input type="text" name="buscar" placeholder="Buscar" value="{{ buscar|default_if_none:'' }}">
+        <button type="submit"></button>
+    </form>
+
     <div class="ingresar">
-        <a href="{% url 'registrar_usuario' %}" class="agregar-btn">+</a>
+        <a href="{% url 'usuario:registrar_usuario' %}" class="agregar-btn">+</a>
         <span class="agregar-texto">Agregar</span>
     </div>
 
-    <form method="post" action="{% url 'eliminar_usuario' %}">
+
+    <form method="post" action="{% url 'usuario:eliminar_usuario' %}">
         {% csrf_token %}
 
         <div class="boton">
-            <button type="submit" name="accion"  title="Eliminar">
+            <button type="submit" name="accion" title="Eliminar">
                 <i class="fas fa-trash"></i>
             </button>
             <span>Eliminar</span>
@@ -30,22 +36,28 @@
         <table>
             <tr>
                 <th>id Personal</th>
+                <th>nombre</th>
                 <th>id tipo</th>
+                <th>nombre tipo</th>
                 <th>usuario</th>
-                <th>Contraseña</th>
             </tr>
 
             {% for item in usuario %}
-            <tr>
-                <td class="primero">
-                    <input type="checkbox" name="ids" id="admin{{ item.id }}"
-                    value="{{ item.id }}">
-                </td>    
-                <td><label for="admin{{ item.id }}">{{ item.id_personal }}</label></td>
-                <td><label for="admin{{ item.id }}">{{ item.id_tipo }}</label></td>
-                <td><label for="admin{{ item.id }}">{{ item.usuario}}</label></td>
-                <td><label for="admin{{ item.id }}">{{ item.Contraseña}}</label></td>
-            </tr>
+                <tr>
+                    <td class="primero"> 
+                        <input type="checkbox" name="ids" id="admin{{ item.id }}" value="{{ item.id }}">
+                    </td>
+                    <td>{{ item.id_persona.id }}</td>
+                    <td>{{ item.id_persona.nombre }} {{ item.id_persona.apellido }}</td>
+                    <td>{{ item.id_tipo.id }}</td>
+                    <td>{{ item.id_tipo.cargo }}</td>
+                    <td>{{ item.usuario }}</td>
+                    <td>
+                        <a href="{% url 'usuario:actualizar_usuario' item.id %}" class="boton-actualizar">
+                            <i class="fas fa-arrows-rotate"></i>
+                        </a>
+                    </td>
+                </tr>
             {% endfor %}
         </table>
     </form>
